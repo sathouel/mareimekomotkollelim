@@ -1,0 +1,23 @@
+/* RTL fixes */
+.md-typeset {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Download link styling */
+.download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color) !important;
+  text-decoration: none !important;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.download-link:hover {
+  opacity: 0.85;
+}

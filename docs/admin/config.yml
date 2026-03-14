@@ -1,0 +1,43 @@
+backend:
+  name: github
+  repo: sathouel/mareimekomotkollelim
+  branch: main
+
+# Uncomment for local development with npx decap-server
+# local_backend: true
+
+media_folder: "docs/images/uploads"
+public_folder: "/mareimekomotkollelim/images/uploads"
+
+locale: "he"
+
+collections:
+  - name: "blog"
+    label: "פוסטים בבלוג"
+    folder: "docs/blog/posts"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "תאריך", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+      - { label: "כותרת", name: "title", widget: "string" }
+      - { label: "קטגוריות", name: "categories", widget: "list", default: ["כללי"] }
+      - { label: "תוכן", name: "body", widget: "markdown" }
+
+  - name: "pages"
+    label: "עמודים"
+    files:
+      - label: "דף הבית"
+        name: "home"
+        file: "docs/index.md"
+        fields:
+          - { label: "תוכן", name: "body", widget: "markdown" }
+      - label: "אודות"
+        name: "about"
+        file: "docs/about.md"
+        fields:
+          - { label: "תוכן", name: "body", widget: "markdown" }
+      - label: "הורדות"
+        name: "downloads"
+        file: "docs/downloads/index.md"
+        fields:
+          - { label: "תוכן", name: "body", widget: "markdown" }

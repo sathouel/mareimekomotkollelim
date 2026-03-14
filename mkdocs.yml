@@ -1,0 +1,57 @@
+site_name: מרימה קומות כל הלילים
+site_url: https://sathouel.github.io/mareimekomotkollelim/
+site_description: הבלוג של מרימה קומות כל הלילים
+
+theme:
+  name: material
+  language: he
+  direction: rtl
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: מעבר למצב כהה
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: מעבר למצב בהיר
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.top
+    - search.highlight
+    - content.action.edit
+  custom_dir: overrides
+
+plugins:
+  - search
+  - blog:
+      blog_dir: blog
+      post_date_format: dd/MM/yyyy
+      post_url_format: "{date}/{slug}"
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - בית: index.md
+  - אודות: about.md
+  - בלוג:
+    - blog/index.md
+  - הורדות: downloads/index.md
+
+extra_css:
+  - stylesheets/extra.css
